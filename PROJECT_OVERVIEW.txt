@@ -1,0 +1,233 @@
+HireConnect - Job Board Platform
+=====================================
+
+PROJECT TYPE: Django Web Application with REST API
+ARCHITECTURE: Full-stack job board platform with role-based access control
+
+OVERVIEW
+--------
+HireConnect is a comprehensive job board platform that connects job seekers with employers. 
+The platform supports three main user roles: Candidates (job seekers), Employers (recruiters), 
+and Administrators. Built with Django backend and plain HTML/CSS/JS frontend.
+
+TECHNOLOGY STACK
+---------------
+Backend:
+- Django 4.2+ (Python web framework)
+- Django REST Framework (API development)
+- SQLite database (development)
+- Pillow (image processing)
+- Django CORS Headers (cross-origin requests)
+
+Frontend:
+- Plain HTML/CSS/JavaScript
+- Template-based rendering
+- Static file serving
+
+DIRECTORY STRUCTURE
+------------------
+hireconnect/
+├── backend/                    # Django backend application
+│   ├── apps/                   # Django apps
+│   │   ├── accounts/           # User authentication & profiles
+│   │   ├── applications/       # Job applications & candidate profiles
+│   │   ├── companies/          # Company management
+│   │   └── jobs/              # Job listings & categories
+│   ├── project_name/          # Django project settings
+│   ├── db.sqlite3             # SQLite database
+│   ├── manage.py              # Django management script
+│   └── requirements.txt       # Python dependencies
+├── frontend/                   # Frontend templates & static files
+│   ├── static/                # CSS, JS, images
+│   │   ├── css/
+│   │   └── js/
+│   └── templates/             # HTML templates
+│       ├── accounts/          # Authentication templates
+│       ├── jobs/              # Job-related templates
+│       ├── admin_dashboard.html
+│       ├── base.html
+│       ├── dashboard.html
+│       └── home.html
+└── Documentation files (*.md)
+
+DATABASE MODELS
+--------------
+1. Company
+   - Basic company information (name, website, logo, description)
+
+2. JobCategory
+   - Job categorization (Software Development, Data Science, Design)
+
+3. Job
+   - Job listings with full details (title, description, salary, location)
+   - Employment types: Full-time, Part-time, Contract, Internship, Freelance
+   - Features: remote work, featured listings, view tracking
+
+4. CandidateProfile
+   - Extended user profiles for job seekers
+   - Resume upload, skills, experience, contact info
+
+5. Application
+   - Job applications with status tracking
+   - Status flow: Pending → Reviewing → Shortlisted → Interview → Rejected/Hired
+
+6. SavedJob
+   - Bookmarking system for candidates
+
+USER ROLES & PERMISSIONS
+------------------------
+1. CANDIDATES (Job Seekers)
+   - Create and manage profiles
+   - Search and filter jobs
+   - Save jobs for later
+   - Apply to jobs with cover letters
+   - Track application status
+   - View application history
+
+2. EMPLOYERS (Recruiters)
+   - Post and manage job listings
+   - View job applicants
+   - Update application status
+   - Add internal notes
+   - View job analytics (views, applications)
+   - Mark jobs as featured
+
+3. ADMINISTRATORS
+   - Full Django admin access
+   - Manage all users and content
+   - Moderate job postings
+   - Remove fraudulent listings
+   - View site analytics
+
+KEY FEATURES
+-----------
+Job Search & Filtering:
+- Keyword search (title, description)
+- Location-based filtering
+- Salary range filtering
+- Employment type filtering
+- Remote job filtering
+- Category-based filtering
+
+Application Management:
+- One-click job applications
+- Application status tracking
+- Cover letter submission
+- Application history
+
+Job Management:
+- Rich job posting interface
+- Job analytics and metrics
+- Featured/sponsored listings
+- Job expiration dates
+
+User Experience:
+- Role-specific dashboards
+- Responsive design
+- Real-time updates
+- File upload (resumes, logos)
+
+API ENDPOINTS
+------------
+Public APIs:
+- GET /api/jobs/latest/ - Latest job listings
+- GET /api/jobs/ - All jobs with search/pagination
+- GET /api/jobs/{id}/ - Job details
+
+Authenticated APIs:
+- Profile management
+- Application submission
+- Job management (employers)
+- Saved jobs management
+
+CURRENT DATA
+-----------
+- 20 active job listings
+- 4 companies registered
+- 9 candidate accounts
+- 4 employer accounts
+- 3 job categories
+- Multiple test applications
+
+AUTHENTICATION
+-------------
+Pre-configured test accounts:
+
+Candidates:
+- john_doe / pass123
+- jane_smith / pass123
+- mike_wilson / pass123
+- sarah_jones / pass123
+- david_brown / pass123
+- emily_davis / pass123
+- alex_garcia / pass123
+- lisa_miller / pass123
+- testuser / testpass123
+
+Employers:
+- employer_tech / employer123 (TechCorp)
+- employer_data / employer123 (DataSystems Inc)
+- employer_web / employer123 (WebDev Solutions)
+- employer_cloud / employer123 (CloudTech)
+
+Admin:
+- admin / admin123 (superuser)
+
+SETUP & DEPLOYMENT
+-----------------
+Development Setup:
+1. Create virtual environment
+2. Install requirements: pip install -r backend/requirements.txt
+3. Run migrations: python manage.py migrate
+4. Create superuser: python manage.py createsuperuser
+5. Start server: python manage.py runserver
+
+Access Points:
+- Homepage: http://127.0.0.1:8000/
+- Jobs: http://127.0.0.1:8000/jobs/
+- Login: http://127.0.0.1:8000/accounts/login/
+- Dashboard: http://127.0.0.1:8000/accounts/dashboard/
+- Admin: http://127.0.0.1:8000/admin/
+
+SECURITY FEATURES
+----------------
+- CSRF protection on all forms
+- Authentication required for sensitive actions
+- Role-based access control
+- Employers can only manage their own jobs
+- Candidates can only see their own applications
+- File upload validation
+
+SCALABILITY CONSIDERATIONS
+-------------------------
+- Modular Django app structure
+- REST API for frontend flexibility
+- Database indexing on search fields
+- Pagination for large datasets
+- Static file optimization
+- Ready for production database migration
+
+FUTURE ENHANCEMENTS
+------------------
+- Email notifications
+- Advanced search filters
+- Company profiles
+- Interview scheduling
+- Messaging system
+- Payment integration for featured listings
+- Mobile app API
+- Social media integration
+
+PROJECT STATUS
+-------------
+✅ Core functionality complete
+✅ User authentication system
+✅ Job posting and application system
+✅ Search and filtering
+✅ Role-based dashboards
+✅ Admin panel
+✅ API endpoints
+✅ Test data populated
+
+The platform is fully functional for development and testing, with a complete
+job board workflow from job posting to candidate application and hiring process.
